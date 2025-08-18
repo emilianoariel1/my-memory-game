@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import Card from './components/Card'
+import './i18n'
+import { useTranslation } from 'react-i18next';
+import LangSwitch from './components/LangSwitch';
 
 const cardList = [
   { "src": "/img/geto.png", matched: false },
@@ -18,6 +21,8 @@ function App() {
   const [choiceTwo, setChoiceTwo] = useState(null)
   const [disabled, setDisabled] = useState(false)
 
+  const { t } = useTranslation();
+
   // shuffle
   const shuffleCards = () => {
     const shuffledCards = [...cardList, ...cardList]
@@ -30,10 +35,14 @@ function App() {
     setTurns(0)
   }
 
+  const flip = new Audio('sound/card-flip.wav');
+
   // handle a choice
   const handleChoice = (card) => {
     // Stop the user from being able to click the first card twice
     if (card.id === choiceOne?.id) return;
+
+    flip.play()
     
     choiceOne ? setChoiceTwo(card) : setChoiceOne(card)
   }
@@ -76,8 +85,12 @@ function App() {
   return (
     <>
       <div className="App">
-        <h1>Memory Game</h1>
-        <button onClick={shuffleCards}>Nueva Partida</button>
+        <h1>{t('title')}</h1>
+        
+        <div className="buttons">
+        <button onClick={shuffleCards}>{t('playButton')}</button>
+        <LangSwitch src={t('flag')} />
+        </div>
 
         <div className="card-grid">
           {cards.map(card => (
@@ -90,7 +103,8 @@ function App() {
             />
           ))}
         </div>
-        <p>Turnos : {turns}</p>
+        <p>{t('turns')} : {turns}</p>
+        
       </div>
     </>
   )

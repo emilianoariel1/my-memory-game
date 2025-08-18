@@ -1,0 +1,7 @@
+.langButton {
+    border: 2px solid #fff;
+    border-radius: 6px;
+    width: 60px;
+    height: 45px;
+    cursor: pointer;
+}
